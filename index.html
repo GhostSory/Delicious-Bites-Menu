@@ -1,81 +1,476 @@
 <!DOCTYPE html>
+<!-- Déclaration du type de document HTML5 -->
 
- <html lang="en"> 
+<html lang="en">
+<!-- Langue principale de la page définie sur l'anglais -->
 
-<head>    
+<head>
+  <!-- ============================================================
+       EN-TÊTE DU DOCUMENT
+       Contient les métadonnées, le titre de l'onglet,
+       et les imports de polices et de feuille de style.
+       ============================================================ -->
+
+  <!-- Encodage des caractères : UTF-8 pour supporter les accents et symboles spéciaux -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">   
-  <title>Delicious Bites Menu</title>
+
+  <!-- Balise viewport : rend la page responsive sur mobile en adaptant la largeur à l'écran -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre affiché dans l'onglet du navigateur -->
+  <title>Delicious Bites — Fine Dining</title>
+
+  <!-- Import de la feuille de style externe (styles, couleurs, mise en page) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Import des polices Google Fonts :
+       - Playfair Display : pour les titres (élégant, serif)
+       - Cormorant Garamond : pour le texte courant (raffiné, léger)
+       - Jost : pour les labels, boutons et textes secondaires (moderne, sans-serif) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
 </head>
-  
-<body>   
 
- <h1>Delicious Bites Menu</h1>
+<body>
+<!-- ============================================================
+     CORPS DE LA PAGE
+     Contient tous les éléments visibles :
+     navigation, hero, plat signature, menu, citation,
+     formulaire de réservation et pied de page.
+     ============================================================ -->
 
-    <h2>Appetizers</h2>
 
-      <ul>
-        <li>
-          <strong>Caprese Salad</strong>
-          <p>Fresh tomatoes, mozzarella, and basil drizzled with balsamic glaze.</p>
-        </li>
+<!-- ══════════════════════════════════════════════════════════════
+     NAVIGATION
+     Barre de navigation fixe en haut de page.
+     Contient le logo à gauche et les liens d'ancrage à droite.
+     Les liens pointent vers des sections internes de la page
+     (#menu, #reservation, #contact).
+     ══════════════════════════════════════════════════════════════ -->
+<nav>
+  <!-- Logo cliquable qui ramène en haut de page -->
+  <a href="#" class="nav-logo">Delicious Bites</a>
 
-        <li>
-          <strong>Tomato Bruschetta</strong>
-          <p>Grilled bread topped with fresh tomatoes, garlic, basil, and a drizzle of olive oil. A simple appetizer with delicious Mediterranean flavors.</p>
-        </li>
-    
-        <li>
-          <strong>Mini Chicken Skewers</strong>
-          <p>Small skewers of grilled chicken marinated with spices and served with a light sauce. Perfect for starting the meal.</p>
-        </li>
-      </ul>  
+  <!-- Liste des liens de navigation -->
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reservation">Reservation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-    <h2>Main Courses</h2> 
 
-      <ul>   
-        <li>      
-          <strong>Grilled Salmon</strong>     
-          <p>Salmon fillet seasoned and grilled to perfection, served with lemon butter sauce.</p>   
-        </li>     
-     
-        <li>      
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION HERO
+     Première section visible, pleine hauteur d'écran.
+     Présente le nom du restaurant avec une animation d'entrée
+     et un bouton d'appel à l'action vers le menu.
+     ══════════════════════════════════════════════════════════════ -->
+<section class="hero">
 
-          <strong>Pepper Steak</strong>     
-          <p>Perfectly grilled beef steak topped with a rich pepper sauce and served with potatoes or sautéed vegetables.</p>   
+  <!-- Petit texte accroche au-dessus du titre (année de création, type de cuisine) -->
+  <p class="hero-eyebrow">Est. 2018 · Fine Dining Experience</p>
 
-        </li>     
-        
-        <li>
-          <strong>Lemon Roasted Salmon</strong>
-          <p>Tender salmon fillet roasted in the oven, served with a fresh lemon sauce and accompanied by rice or vegetables.</p>   
-        </li>     
+  <!-- Titre principal du restaurant ; <em> met "Bites" en italique et en or clair -->
+  <h1 class="hero-title">Delicious<br><em>Bites</em></h1>
 
-      </ul>   
+  <!-- Trait horizontal décoratif doré entre le titre et le sous-titre -->
+  <div class="hero-divider"></div>
 
-    <h2>Desserts</h2>  
+  <!-- Phrase d'accroche courte décrivant l'esprit du restaurant -->
+  <p class="hero-sub">Crafted with passion, served with elegance — every dish tells a story.</p>
 
-      <ul>     
+  <!-- Bouton CTA (call-to-action) : fait défiler jusqu'à la section menu -->
+  <a href="#menu" class="btn">Explore the Menu</a>
 
-        <li>    
-          <strong>Chocolate Fondue</strong>     
-          <p>Assorted fruits and marshmallows served with rich chocolate fondue.</p>    
-        </li>    
-   
-        <li>    
-          <strong>Red Berry Cheesecake</strong>     
-          <p>A creamy cheesecake on a crunchy biscuit base, topped with a red berry sauce.</p>    
-        </li>    
-   
-        <li>    
-          <strong>Tiramisu</strong>     
-          <p>An Italian dessert made with coffee-soaked ladyfingers, creamy mascarpone, and topped with cocoa powder.</p>    
-        </li>    
+</section>
 
-      </ul> 
 
-   <p><a href="contact.html">Contact us for reservations</a></p> 
+<!-- ══════════════════════════════════════════════════════════════
+     PLAT SIGNATURE DU CHEF (FEATURED DISH)
+     Section deux colonnes : texte à gauche, image à droite.
+     Met en avant le plat phare du chef avec son nom et son prix.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="featured">
+
+  <!-- Colonne gauche : informations textuelles sur le plat -->
+  <div class="featured-text">
+    <!-- Petit libellé au-dessus du nom du plat -->
+    <span class="featured-label">Chef's Signature</span>
+    <!-- Nom du plat mis en avant -->
+    <h2 class="featured-title">Pan-Seared Duck Breast</h2>
+    <!-- Description détaillée du plat -->
+    <p class="featured-desc">Crispy-skinned duck breast with cherry reduction, truffle mashed potatoes and wilted seasonal greens.</p>
+    <!-- Prix du plat -->
+    <span class="featured-price">€38</span>
+  </div>
+
+  <!-- Colonne droite : image de fond définie en CSS (aria-hidden car purement décorative) -->
+  <div class="featured-img" aria-hidden="true"></div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION MENU
+     Divisée en 3 sous-sections : Entrées, Plats, Desserts.
+     Chaque sous-section contient une grille de cartes de plats.
+     ══════════════════════════════════════════════════════════════ -->
+<div id="menu">
+
+
+  <!-- ────────────────────────────────────────────────────────────
+       SOUS-SECTION : ENTRÉES (APPETIZERS)
+       Fond blanc, 4 plats affichés en grille.
+       ──────────────────────────────────────────────────────────── -->
+  <div class="section">
+
+    <!-- En-tête de la sous-section avec sous-titre, titre et trait décoratif -->
+    <div class="section-header">
+      <span class="section-eyebrow">To Begin</span>        <!-- Sous-titre discret -->
+      <h2 class="section-title">Appetizers</h2>            <!-- Titre principal -->
+      <div class="section-rule"></div>                     <!-- Trait horizontal doré -->
+    </div>
+
+    <!-- Grille des cartes d'entrées -->
+    <div class="menu-grid">
+
+      <!-- Carte plat : Caprese Salad -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Caprese Salad</h3>
+          <span class="menu-price">€12</span>
+        </div>
+        <p>Fresh heirloom tomatoes, buffalo mozzarella, and fragrant basil drizzled with aged balsamic glaze and extra virgin olive oil.</p>
+        <span class="menu-tag">Vegetarian</span>           <!-- Badge diététique -->
+      </div>
+
+      <!-- Carte plat : Tomato Bruschetta -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Tomato Bruschetta</h3>
+          <span class="menu-price">€10</span>
+        </div>
+        <p>Grilled sourdough topped with sun-ripened tomatoes, garlic, fresh basil, and a drizzle of Sicilian olive oil.</p>
+        <span class="menu-tag">Vegan</span>
+      </div>
+
+      <!-- Carte plat : Mini Chicken Skewers -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Mini Chicken Skewers</h3>
+          <span class="menu-price">€14</span>
+        </div>
+        <p>Tender grilled chicken marinated in lemon, herbs, and spices, served with a light yoghurt and herb dipping sauce.</p>
+        <span class="menu-tag popular">Popular</span>      <!-- Badge "populaire" (contour doré) -->
+      </div>
+
+      <!-- Carte plat : Burrata & Prosciutto -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Burrata & Prosciutto</h3>
+          <span class="menu-price">€16</span>
+        </div>
+        <p>Silky burrata served with paper-thin prosciutto di Parma, toasted pine nuts, and a drizzle of truffle honey.</p>
+        <span class="menu-tag popular">Chef's Pick</span> <!-- Badge "choix du chef" -->
+      </div>
+
+    </div><!-- /.menu-grid -->
+  </div><!-- /.section (Appetizers) -->
+
+
+  <!-- ────────────────────────────────────────────────────────────
+       SOUS-SECTION : PLATS PRINCIPAUX (MAIN COURSES)
+       Fond légèrement teinté (#f0e9df) pour différencier
+       visuellement cette section des autres.
+       ──────────────────────────────────────────────────────────── -->
+  <div style="background:#f0e9df; padding: 0 0 2px;">
+  <div class="section">
+
+    <div class="section-header">
+      <span class="section-eyebrow">The Heart of the Meal</span>
+      <h2 class="section-title">Main Courses</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <!-- Grille des cartes de plats principaux -->
+    <div class="menu-grid">
+
+      <!-- Carte plat : Grilled Salmon -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Grilled Salmon</h3>
+          <span class="menu-price">€26</span>
+        </div>
+        <p>Atlantic salmon fillet, perfectly grilled and served with a delicate lemon-caper butter sauce, asparagus and herbed quinoa.</p>
+        <span class="menu-tag">Gluten Free</span>
+      </div>
+
+      <!-- Carte plat : Pepper Steak -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Pepper Steak</h3>
+          <span class="menu-price">€34</span>
+        </div>
+        <p>USDA prime beef, expertly grilled, finished with a rich green peppercorn cognac sauce, served with dauphinoise potatoes.</p>
+        <span class="menu-tag popular">Popular</span>
+      </div>
+
+      <!-- Carte plat : Lemon Roasted Salmon -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Lemon Roasted Salmon</h3>
+          <span class="menu-price">€28</span>
+        </div>
+        <p>Slow-roasted salmon with preserved lemon crust, served alongside saffron rice and a roasted cherry tomato salsa.</p>
+        <span class="menu-tag">Gluten Free</span>
+      </div>
+
+      <!-- Carte plat : Wild Mushroom Risotto -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Wild Mushroom Risotto</h3>
+          <span class="menu-price">€22</span>
+        </div>
+        <p>Creamy Arborio rice with a medley of wild mushrooms, aged Parmigiano-Reggiano, truffle oil, and fresh thyme.</p>
+        <span class="menu-tag">Vegetarian</span>
+      </div>
+
+    </div><!-- /.menu-grid -->
+  </div><!-- /.section (Main Courses) -->
+  </div><!-- /div fond teinté -->
+
+
+  <!-- ────────────────────────────────────────────────────────────
+       SOUS-SECTION : DESSERTS
+       Fond blanc, 4 desserts en grille.
+       ──────────────────────────────────────────────────────────── -->
+  <div class="section">
+
+    <div class="section-header">
+      <span class="section-eyebrow">Sweet Endings</span>
+      <h2 class="section-title">Desserts</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <!-- Grille des cartes de desserts -->
+    <div class="menu-grid">
+
+      <!-- Carte dessert : Chocolate Fondue -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Chocolate Fondue</h3>
+          <span class="menu-price">€14</span>
+        </div>
+        <p>Velvet dark chocolate fondue served with seasonal fruits, marshmallows and crisp biscotti for dipping.</p>
+        <span class="menu-tag popular">Popular</span>
+      </div>
+
+      <!-- Carte dessert : Red Berry Cheesecake -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Red Berry Cheesecake</h3>
+          <span class="menu-price">€12</span>
+        </div>
+        <p>Baked New York-style cheesecake on a golden biscuit base, crowned with a vibrant mixed red berry coulis.</p>
+        <span class="menu-tag">Vegetarian</span>
+      </div>
+
+      <!-- Carte dessert : Tiramisu -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Tiramisu</h3>
+          <span class="menu-price">€11</span>
+        </div>
+        <p>Classic Italian tiramisu — espresso-soaked savoiardi, airy mascarpone cream, and a generous dusting of Venezuelan cocoa.</p>
+        <span class="menu-tag popular">Chef's Pick</span>
+      </div>
+
+      <!-- Carte dessert : Crème Brûlée -->
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <h3>Crème Brûlée</h3>
+          <span class="menu-price">€10</span>
+        </div>
+        <p>Silky vanilla custard beneath a perfectly caramelised sugar crust, served with a side of raspberry sorbet.</p>
+        <span class="menu-tag">Gluten Free</span>
+      </div>
+
+    </div><!-- /.menu-grid -->
+  </div><!-- /.section (Desserts) -->
+
+</div><!-- /#menu — fin de la section menu complète -->
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     BANDEAU CITATION
+     Fond sombre avec une citation culinaire en italique.
+     Crée une pause visuelle et éditoriale entre le menu
+     et le formulaire de réservation.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="quote-band">
+  <!-- Citation culinaire en italique -->
+  <blockquote>"Cooking is one of the oldest arts and one that has rendered us the most important service in civic life."</blockquote>
+  <!-- Auteur de la citation -->
+  <cite>— Jean-Anthelme Brillat-Savarin</cite>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     FORMULAIRE DE RÉSERVATION
+     Permet aux clients de réserver une table en ligne.
+     Champs : prénom, nom, email, téléphone, date, heure,
+     nombre de convives, occasion, demandes spéciales.
+     La soumission est gérée par la fonction JS handleReservation().
+     ══════════════════════════════════════════════════════════════ -->
+<div class="reservation-wrap" id="reservation">
+  <div class="reservation-inner">
+
+    <!-- Sous-titre et titre de la section réservation -->
+    <span class="section-eyebrow" style="display:block;margin-bottom:0.8rem;">Reserve Your Table</span>
+    <h2 class="section-title" style="font-size:2.4rem;">Make a Reservation</h2>
+
+    <!-- Message d'information pour les grands groupes -->
+    <p style="margin-top:1rem;color:var(--muted);font-size:0.95rem;">We look forward to welcoming you. For parties larger than 8, please call us directly.</p>
+
+    <!-- Formulaire de réservation en grille 2 colonnes -->
+    <!-- onsubmit appelle handleReservation() défini dans le script en bas de page -->
+    <form class="form-grid" onsubmit="handleReservation(event)">
+
+      <!-- Champ : Prénom -->
+      <div>
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" placeholder="Jean" required>
+      </div>
+
+      <!-- Champ : Nom de famille -->
+      <div>
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" placeholder="Dupont" required>
+      </div>
+
+      <!-- Champ : Adresse email (required pour la confirmation) -->
+      <div>
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jean@example.com" required>
+      </div>
+
+      <!-- Champ : Numéro de téléphone (optionnel) -->
+      <div>
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+225 00 00 00 00 00">
+      </div>
+
+      <!-- Champ : Date de la réservation -->
+      <div>
+        <label for="date">Date</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <!-- Champ : Heure souhaitée (créneaux déjeuner et dîner) -->
+      <div>
+        <label for="time">Preferred Time</label>
+        <select id="time">
+          <option>12:00 PM</option>
+          <option>12:30 PM</option>
+          <option>1:00 PM</option>
+          <option>7:00 PM</option>
+          <option>7:30 PM</option>
+          <option>8:00 PM</option>
+          <option>8:30 PM</option>
+          <option>9:00 PM</option>
+        </select>
+      </div>
+
+      <!-- Champ : Nombre de convives (de 1 à 8) -->
+      <div>
+        <label for="guests">Number of Guests</label>
+        <select id="guests">
+          <option>1 guest</option>
+          <option>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+          <option>5 guests</option>
+          <option>6 guests</option>
+          <option>7 guests</option>
+          <option>8 guests</option>
+        </select>
+      </div>
+
+      <!-- Champ : Type d'occasion (optionnel, personnalise l'accueil) -->
+      <div>
+        <label for="occasion">Occasion</label>
+        <select id="occasion">
+          <option value="">None</option>
+          <option>Birthday</option>
+          <option>Anniversary</option>
+          <option>Business Dinner</option>
+          <option>Romantic Evening</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <!-- Champ : Demandes spéciales (allergies, préférences…) — occupe les 2 colonnes -->
+      <div class="full">
+        <label for="notes">Special Requests</label>
+        <textarea id="notes" placeholder="Dietary requirements, allergies, seating preferences…"></textarea>
+      </div>
+
+      <!-- Bouton de soumission — occupe les 2 colonnes -->
+      <div class="full">
+        <button type="submit" class="btn-submit">Confirm Reservation</button>
+      </div>
+
+    </form>
+
+    <!-- Message de confirmation affiché après soumission (caché par défaut via display:none) -->
+    <p id="form-msg" style="margin-top:1.2rem;color:var(--gold);font-family:'Jost',sans-serif;font-size:0.8rem;letter-spacing:0.1em;display:none;"></p>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PIED DE PAGE (FOOTER)
+     Trois colonnes : logo + tagline | horaires | coordonnées.
+     Ancre #contact pour le lien de navigation.
+     La barre de copyright s'étend sur toute la largeur.
+     ══════════════════════════════════════════════════════════════ -->
+<footer id="contact">
+
+  <!-- Colonne 1 : Logo et slogan du restaurant -->
+  <div>
+    <div class="footer-logo">Delicious Bites</div>
+    <p class="footer-tagline">Fine dining since 2018.</p>
+  </div>
+
+  <!-- Colonne 2 : Horaires d'ouverture -->
+  <div class="footer-col">
+    <h4>Hours</h4>
+    <p>Mon – Fri: 12:00 – 14:30</p>          <!-- Déjeuner semaine -->
+    <p>Mon – Sun: 19:00 – 23:00</p>           <!-- Dîner tous les jours -->
+    <p>Saturday Brunch: 11:00 – 15:00</p>     <!-- Brunch du samedi -->
+    <p style="color:#3a2e28;margin-top:0.6rem;">Closed on Tuesdays</p> <!-- Jour de fermeture -->
+  </div>
+
+  <!-- Colonne 3 : Coordonnées (téléphone, email, adresse) -->
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <a href="tel:+2250000000000">+225 00 00 00 00 00</a>              <!-- Lien téléphone cliquable -->
+    <a href="mailto:hello@deliciousbites.com">hello@deliciousbites.com</a> <!-- Lien email cliquable -->
+    <p style="margin-top:0.8rem;">12 Riveira<br>75006 Abidjan, Côte d'Ivoire</p> <!-- Adresse postale -->
+  </div>
+
+  <!-- Barre de copyright : s'étend sur toute la largeur (grid-column défini en CSS) -->
+  <div class="footer-bottom">
+    © 2025 Delicious Bites · All rights reserved ·
+    <a href="contact.html" style="color:var(--gold);text-decoration:none;">Contact & Reservations</a>
+  </div>
+
+</footer>
+
+
+
 
 </body>
-
- </html>
+</html>

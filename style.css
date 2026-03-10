@@ -1,0 +1,588 @@
+/* ============================================================
+   STYLE.CSS — Delicious Bites Restaurant
+   Feuille de styles principale du site menu du restaurant.
+   Auteur : Delicious Bites
+   ============================================================ */
+
+
+/* ── RESET & BOX MODEL ──────────────────────────────────────
+   Réinitialise les marges, paddings et applique le modèle
+   box-sizing "border-box" à tous les éléments pour un
+   calcul de dimensions plus prévisible.
+   ──────────────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+/* ── VARIABLES CSS (PALETTE DE COULEURS) ────────────────────
+   Définit les couleurs réutilisables dans tout le fichier.
+   Modifier une variable ici suffit pour changer la couleur
+   partout où elle est utilisée.
+     --cream    : fond principal (beige clair)
+     --dark     : fond sombre (brun très foncé / quasi noir)
+     --gold     : couleur accent principale (or)
+     --gold-light : variante dorée plus claire pour les titres
+     --burgundy : couleur secondaire (bordeaux)
+     --text     : couleur du texte courant
+     --muted    : texte secondaire / descriptions atténuées
+   ──────────────────────────────────────────────────────────── */
+    :root {
+      --cream: #f8f3ec;
+      --dark: #1a120b;
+      --gold: #c9a84c;
+      --gold-light: #e8cc7e;
+      --burgundy: #6b1a2a;
+      --text: #3a2a1e;
+      --muted: #8a7060;
+    }
+
+
+/* ── COMPORTEMENT DU SCROLL ─────────────────────────────────
+   Active le défilement doux (smooth scroll) lors des
+   clics sur des liens d'ancrage (#menu, #reservation…).
+   ──────────────────────────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+
+/* ── STYLES GLOBAUX DU BODY ─────────────────────────────────
+   Définit la police, la taille de texte, la couleur de fond
+   et masque le débordement horizontal (évite le scroll
+   latéral indésirable).
+   ──────────────────────────────────────────────────────────── */
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+
+/* ── NAV ────────────────────────────────────────────────────
+   Barre de navigation fixe en haut de page, toujours visible
+   lors du défilement. Utilise un fond semi-transparent avec
+   un flou d'arrière-plan (backdrop-filter) pour un effet
+   "frosted glass". Un liseré doré subtil sépare la nav
+   du contenu.
+   ──────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(26,18,11,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    /* Logo de la navigation : typographie Playfair Display en or */
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.3rem;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+    }
+
+    /* Liste des liens de navigation en ligne */
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    /* Liens individuels : uppercase, espacés, couleur crème claire */
+    .nav-links a {
+      color: #d4c4b0;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    /* Au survol : passage à la couleur or */
+    .nav-links a:hover { color: var(--gold); }
+
+
+/* ── HERO ───────────────────────────────────────────────────
+   Section pleine hauteur (100vh) centrée verticalement et
+   horizontalement. Le fond combine trois couches de dégradé
+   pour créer une atmosphère sombre et chaleureuse.
+   Le padding-top compense la hauteur de la nav fixe.
+   ──────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(107,26,42,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(201,168,76,0.15) 0%, transparent 55%),
+        linear-gradient(160deg, #1a120b 0%, #2e1b0e 50%, #1a120b 100%);
+      padding: 8rem 2rem 4rem;
+    }
+
+    /* Texture de motif SVG en superposition sur le hero.
+       Crée un effet de grain discret sans image externe. */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.6;
+      pointer-events: none; /* Ne bloque pas les clics */
+    }
+
+    /* Petit texte au-dessus du titre principal (accroche / sous-titre haut) */
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0; /* Invisible au départ, apparaît via animation */
+      animation: fadeUp 0.9s ease forwards 0.2s;
+    }
+
+    /* Titre principal hero : taille fluide entre 3.5rem et 7rem
+       selon la largeur de l'écran (clamp). */
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      color: var(--cream);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.4s;
+    }
+
+    /* Partie en italique du titre (le mot "Bites") colorée en or clair */
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    /* Sous-titre du hero : description courte du restaurant */
+    .hero-sub {
+      font-size: 1.2rem;
+      color: #b8a090;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.6s;
+    }
+
+    /* Ligne décorative horizontale dorée (dégradé transparent → or → transparent) */
+    .hero-divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.7s;
+    }
+
+    /* Bouton CTA (call-to-action) du hero : contour doré, fond transparent.
+       Au survol, le fond devient or et le texte passe en sombre. */
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.6rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.9s;
+    }
+    .btn:hover { background: var(--gold); color: var(--dark); }
+
+
+/* ── FEATURED (PLAT SIGNATURE) ──────────────────────────────
+   Section deux colonnes (texte | image) mettant en avant
+   le plat signature du chef. Hauteur minimum de 480px.
+   ──────────────────────────────────────────────────────────── */
+    .featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+    }
+
+    /* Colonne gauche : fond bordeaux, texte centré verticalement */
+    .featured-text {
+      background: var(--burgundy);
+      padding: 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Petit libellé au-dessus du nom du plat (ex: "Chef's Signature") */
+    .featured-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+    }
+
+    /* Nom du plat mis en avant */
+    .featured-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    /* Description du plat */
+    .featured-desc {
+      color: #e8d5c8;
+      font-weight: 300;
+      margin-bottom: 1.8rem;
+      font-size: 1rem;
+    }
+
+    /* Prix affiché en grand, en or clair */
+    .featured-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold-light);
+    }
+
+    /* Colonne droite : image de fond avec superposition de dégradé sombre */
+    .featured-img {
+      background:
+        linear-gradient(135deg, rgba(107,26,42,0.4), rgba(26,18,11,0.6)),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80') center/cover no-repeat;
+    }
+
+
+/* ── SECTIONS (CONTENU PRINCIPAL) ───────────────────────────
+   Conteneur générique pour les sections du menu.
+   Centré avec une largeur max de 1200px et des marges
+   automatiques pour rester centré sur grands écrans.
+   ──────────────────────────────────────────────────────────── */
+    .section {
+      padding: 7rem 6vw;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* En-tête de section : centré, avec marge basse pour espacer le contenu */
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    /* Petit texte au-dessus du titre de section (ex: "To Begin") */
+    .section-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Titre principal de la section (ex: "Appetizers") */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--dark);
+      line-height: 1.15;
+    }
+
+    /* Trait horizontal doré sous le titre de section */
+    .section-rule {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.4rem auto 0;
+    }
+
+
+/* ── MENU GRID (GRILLE DES PLATS) ───────────────────────────
+   Grille CSS auto-responsive : les cartes s'adaptent
+   automatiquement selon la place disponible (min 300px).
+   L'écart de 2px crée un effet de séparation "mosaïque".
+   ──────────────────────────────────────────────────────────── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px;
+    }
+
+    /* Carte individuelle d'un plat : fond blanc, transition au survol */
+    .menu-card {
+      background: #fff;
+      padding: 2.4rem 2.2rem;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-bottom: 3px solid transparent; /* Bordure cachée, visible au survol */
+    }
+    /* Au survol : légère élévation + ombre portée + liseré or en bas */
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(26,18,11,0.1);
+      border-bottom-color: var(--gold);
+    }
+
+    /* Ligne du haut de la carte : nom du plat à gauche, prix à droite */
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.7rem;
+    }
+
+    /* Nom du plat */
+    .menu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    /* Prix du plat : couleur or, sans retour à la ligne */
+    .menu-price {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.95rem;
+      color: var(--gold);
+      font-weight: 400;
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    /* Description du plat : texte atténué, léger, compact */
+    .menu-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* Badge/étiquette sous la description (ex: Vegetarian, Gluten Free) */
+    .menu-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid #e0d5c5;
+      color: var(--muted);
+      border-radius: 2px;
+    }
+    /* Variante "popular" ou "Chef's Pick" : contour et texte en or */
+    .menu-tag.popular { border-color: var(--gold); color: var(--gold); }
+
+
+/* ── QUOTE BAND (BANDEAU CITATION) ─────────────────────────
+   Bandeau pleine largeur sur fond sombre affichant une
+   citation culinaire en italique, centré verticalement.
+   Crée une pause visuelle entre les sections du menu.
+   ──────────────────────────────────────────────────────────── */
+    .quote-band {
+      background: var(--dark);
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    /* Citation : taille fluide, couleur crème, italique */
+    .quote-band blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      color: var(--cream);
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+      font-style: italic;
+      line-height: 1.4;
+    }
+    /* Auteur de la citation : petit texte doré en majuscules */
+    .quote-band cite {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+
+/* ── RESERVATION ────────────────────────────────────────────
+   Section formulaire de réservation sur fond blanc.
+   Le contenu est centré et limité à 700px de large pour
+   rester lisible et bien proportionné.
+   ──────────────────────────────────────────────────────────── */
+    .reservation-wrap {
+      background: #fff;
+      padding: 5rem 6vw;
+    }
+
+    /* Conteneur intérieur centré */
+    .reservation-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* Grille à 2 colonnes pour les champs du formulaire */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+      text-align: left;
+    }
+
+    /* Classe utilitaire : un champ occupe les 2 colonnes de la grille */
+    .form-grid .full { grid-column: 1 / -1; }
+
+    /* Libellé des champs : petit, espacé, majuscules, couleur atténuée */
+    label {
+      display: block;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Champs de saisie : bordure fine, fond crème, police serif */
+    input, select, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid #e0d5c5;
+      background: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    /* Au focus : bordure or pour indiquer le champ actif */
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+    /* Zone de texte redimensionnable verticalement, hauteur minimale définie */
+    textarea { resize: vertical; min-height: 100px; }
+
+    /* Bouton de soumission pleine largeur : fond sombre, texte crème.
+       Au survol : passage en bordeaux. */
+    .btn-submit {
+      margin-top: 1.8rem;
+      width: 100%;
+      padding: 1rem;
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn-submit:hover { background: var(--burgundy); }
+
+
+/* ── FOOTER ─────────────────────────────────────────────────
+   Pied de page sur fond très sombre, organisé en 3 colonnes :
+   logo + tagline | horaires | coordonnées.
+   Un liseré doré en haut sépare le footer du contenu.
+   ──────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      padding: 4rem 6vw 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+
+    /* Nom du restaurant dans le footer */
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    /* Slogan sous le logo du footer */
+    .footer-tagline { font-size: 0.9rem; color: #6a5a4e; font-style: italic; }
+
+    /* Titres de colonnes du footer (ex: "Hours", "Contact") */
+    .footer-col h4 {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    /* Textes et liens dans les colonnes du footer */
+    .footer-col p, .footer-col a {
+      font-size: 0.9rem;
+      color: #6a5a4e;
+      display: block;
+      margin-bottom: 0.4rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    /* Au survol des liens footer : couleur crème */
+    .footer-col a:hover { color: var(--cream); }
+
+    /* Barre de copyright en bas du footer, sur toute la largeur */
+    .footer-bottom {
+      grid-column: 1 / -1; /* Occupe les 3 colonnes */
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: #3a2e28;
+    }
+
+
+/* ── ANIMATIONS ─────────────────────────────────────────────
+   Animation "fadeUp" : les éléments apparaissent en glissant
+   vers le haut depuis 24px en dessous, tout en passant de
+   invisible (opacity: 0) à visible (opacity: 1).
+   Utilisée principalement sur les éléments du hero.
+   ──────────────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+
+/* ── RESPONSIVE (MOBILE ≤ 768px) ────────────────────────────
+   Adaptations pour les écrans de petite taille :
+   - Navigation resserrée
+   - Section "featured" en colonne unique
+   - Formulaire en une seule colonne
+   - Footer en une seule colonne
+   ──────────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .featured { grid-template-columns: 1fr; }       /* Colonne unique */
+      .featured-img { height: 280px; }                /* Hauteur fixe pour l'image */
+      .featured-text { padding: 3rem 2rem; }
+      .section { padding: 5rem 5vw; }
+      .form-grid { grid-template-columns: 1fr; }      /* Formulaire : 1 colonne */
+      .form-grid .full { grid-column: 1; }
+      footer { grid-template-columns: 1fr; gap: 2rem; } /* Footer : 1 colonne */
+    }
